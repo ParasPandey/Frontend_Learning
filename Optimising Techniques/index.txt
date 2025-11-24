@@ -1,0 +1,234 @@
+Optimising Techniques
+1 - Load script efficiently with async and defer:
+    normal -> will stop/block pasing of html as soon as script tag is there and then start downloading the script and then
+            execute it and after the execution if script/javascript then parsing of html will resume.
+
+    script with async -> will parse the html and download the script simultaniusly and as soon as script is downloaded then 
+            stop/block the html and execute the script and after its execution again resume parsing of HTML.
+            Async scripts follow "load-first" order. Which means if a second script of suppose 5kb loads before first script 
+            of 10kb then the second will execute first.
+
+    script with defer -> will parse the html and download the script simultaniusly but will wait for html to parse completely
+            and soon as parsing of html is complete then will start the execution of script
+
+async or defer, best way to load script?
+- If script is not depended on any other script then async is good. Because order of script execution will not affect anything.
+- If script depends upon another script then go with  defer. Also if the script is depended on DOM.
+- If the script is small and is relied upon by an async  script then use an inline script with no attributes placed above the
+    async script.
+
+
+2 - Tree Shaking:
+    Tree shaking is a term derived from the concept of removing “dead branches” from a “tree,” or in programming terms, 
+    eliminating unused code from your JavaScript bundle. It relies on the static analysis of import and export statements 
+    to determine which parts of your code are actually being used.
+
+    Webpack by-default enable this for production, so we don't need to do anything.
+
+3 - Code Spliting and Lazy Loading:
+    Code splitting breaks down your application into smaller chunks, loading only the necessary parts to reduce the bundle size. 
+    Lazy loading defers loading non-essential resources until they’re needed, further enhancing performance.
+    With code splitting, you can only load the code that is needed in a particular context, reducing the initial load 
+    time and improving the overall user experience
+
+    Implementing Code Splitting in React"
+    - Method 1: React.lazy() with Suspense
+    - Method 2: Dynamic Import with Webpack
+
+    Route-based code splitting is almost always the best place to start code splitting and it is also where we can achieve 
+    potential max size reduction of our JS bundle
+
+    Component-based code splitting: lazy load components which we knew we didn't need initially, like modals, popup or
+    conditional rendered component.
+
+    code splitting vs lazy loading?
+
+4 - Reactivity in js:
+    The process in which the view of the application is automatically updated when the state changes are known 
+    as Reactivity.
+    React do this by default
+
+5 - Pagination - Offset vs. Cursor-Based:
+    Offset -> api returns totalRecords, totalPage, currPage,recordsPerPage etc...
+    eg: /orders?page=1&recordsPerPage=10
+    we use this where:
+    - The user is aware of the number of records available, making it easier to implement the logic to paginate.
+    - The user will be able to jump directly to any of the pages.
+    - It works great where we have a defined set of records, like a PDF viewer, blog articles, or an e-commerce site.
+
+    drawback: we may seen same record in page 2 same we saw on page 1 because may be new records added and pushed to
+        top.
+    
+    Cursor-based-> The way cursor-based pagination operates is by giving back a pointer to a particular dataset item.
+    The server returns results following the provided pointer on subsequent queries.
+    when the initial record is fetched, it returns a cursor or an identifier that will be used in the next call 
+    for fetching the records. This way, we get the new records from the last returned value.
+
+    eg: first call api -> /orders?limit=4, response:{...'somedata,"response_metadata": {
+        "next_cursor": "dXNlcjpVMEc5V0ZYTlo="
+    }}
+
+    next api call-> /orders?limit=4&dXNlcjpVMEc5V0ZYTlo=
+
+    -It is very performant and works great for the large data set, where the sequence of the records does not matter. 
+    It can be used to pull the records as per the user's navigation through the website.
+    -Used widely in the scroll feed or the news feed of social media sites or where loads of records have to be 
+    pulled as we scroll, like slack messaging history.
+
+    drawback:Because the cursor-based system pulls the new records after the last record, this keeps going 
+    after the old records only. To see the fresh records, we have to start from the beginning. That is why 
+    we see options to refresh the feed on the UI of many social media sites.
+
+
+6 - Adaptive Loading:
+    Adaptive loading is the loading of resources or features based on the user device capabilities and 
+    the network condition. For example:
+    - For users on the slower network, serve low-quality images, do not autoplay the videos, etc.
+    - For users with limited processing capacity on the devices, do not provide large animations.
+
+    Progressively add on the features as and when the network condition improves. For the device, we can do 
+    progressive enhancements.
+
+    like youtube degrade the the video quality when network is slow and then auto increace it when network is good.
+
+    The following are things that can be worked on for adaptive loading:
+    - Serve low-quality media (video and images) for the smaller devices.
+    - Avoid heavy client-side computation on lower end devices.
+    - Lazy load scripts on the user interaction.
+    - Providing data-saver options to the user based on device capability and serving the AMP(Accelerated Mobile Pages).
+    - Prodictively preload the resources; for example, if you know where the user will navigate next, preload that 
+        page or script.
+    - Block third-party scripts on lower end devices.
+
+    To achieve this we can use react-adaptive-hooks provided by Google.
+    for network speed - useNetworkStatus()
+    for user data saver preference - useSaveData()
+    CPU performance - useHardwareConcurency()
+    for RAM - useMemoryStatus()
+
+7 - List Virtualization:
+    List virtualization is a technique used in web development to efficiently render large lists of data by 
+    only rendering the visible items and a small buffer of off-screen items. This approach contrasts with 
+    rendering the entire list, which can be highly inefficient and lead to performance issues such as 
+    slow load times and sluggish user interactions. By only rendering a subset of the list items at any given time, 
+    list virtualization significantly reduces the number of DOM nodes and, consequently, the memory and CPU usage.
+
+    List virtualization is often implemented using a strategy called "windowing." Windowing involves maintaining a 
+    small window of items that are currently in the viewport plus a few items above and below for smoother scrolling. 
+    As the user scrolls, items that move out of the viewport are removed from the DOM, and new items that come into 
+    view are added.
+
+    Benifits: performance improvement, reduce memory usage, enhance user experience, scalability, efficiency
+    UseCase: e-commerce product listing, chat applications, social media feeds, tables and grids
+
+    Key concepts: windowing, recycling, dynamic heights
+
+    OPTIMISING RENDERING:
+    - using React.memo()
+    - using useMemo()
+    - use useCallback()
+    - create handler or function outside the render Method to prevent re-creation on each render
+    - use batch update for setState(): combine multiple state update in singlr render
+
+
+8 - Core Web Vitals:
+    Core Web Vitals are a set of standardised metrics introduced by Google to help website owners measure and improve 
+    the user experience of their sites. These metrics focus on three key aspects of web performance: loading, interactivity, 
+    and visual stability. By evaluating these areas, Core Web Vitals provide insights into how users perceive the performance 
+    of a webpage and highlight opportunities for improvement. The three main components of Core Web Vitals are:
+
+    - Largest Contentful Paint (LCP): Measures the loading performance of the largest content element visible within the 
+    viewport, such as images, videos, or blocks of text. A fast LCP ensures that the main content of the page is rendered 
+    quickly, providing a positive initial impression.
+    Good: <=2.5sec
+    Can Improve: between 2.5sec < LCP >= 4.0sec
+    Poor: > 4.0sec
+
+    - First Input Delay (FID): Assesses the interactivity of a webpage by measuring the time from when a user first interacts 
+    with the page (e.g., clicking a button, tapping a link) to the time when the browser begins processing that interaction. 
+    Low FID values indicate that a site is responsive and quick to respond to user inputs.
+    Good: <=100ms
+    Can Improve: between 100ms < FID >= 300ms
+    Poor: > 300 ms
+
+    - Cumulative Layout Shift (CLS): Evaluates visual stability by tracking unexpected layout shifts during the loading phase. 
+    A low CLS score means that elements on the page do not move around unexpectedly, which helps prevent user frustration and 
+    errors.
+    Good: <=1
+    Can Improve: between 1 < CLS >= 2.5
+    Poor: > 2.5
+
+    Tools to meaasure web vitals: Google Lighthouse, PageSpeed Insights(PSI),Chrome User Experience Report(CrUX)
+
+    -Improving Largest Contentful Paint (LCP)
+        Improving the Largest Contentful Paint (LCP) is essential for ensuring that the main content of your webpage loads 
+        quickly, providing a better user experience. Below are strategies to optimise LCP by focusing on server response times, 
+        resource load times, and client-side rendering improvements.
+
+        ~Optimising Server Response Times: Reduce Server Processing Time, Use CDN, implement Caching etc.
+        
+        ~Improving Resource Load Times: Use Modern Image Type like WebP, compress Image and videos, Implement lazy loading on
+        image and videos, resize image appropiately acc to screens resolutions
+
+        ~Client-Side Rendering Improvements: Defer non-critical js, remove unused js and css, code spliting, optimised js 
+        execution, minify and compress css.
+
+    -Reducing First Input Delay (FID)
+        First Input Delay (FID) is a crucial metric that measures the time from when a user first interacts with a page 
+        (e.g., clicks a button) to the time when the browser can begin processing that interaction. Reducing FID ensures that 
+        your website is responsive and provides a smooth user experience. Here’s a detailed guide on how to reduce FID
+
+        ~Minimising JavaScript Execution Time: Optimised Js Code,use defer and async scripts, code spliting, minify and compress
+        js,use tree-shaking to remove unwanted code.
+
+        ~Breaking Up Long Tasks: break long task into small async tasks and use setTimeout or requestAnimateFrame to schedule
+        them, allowing main thread to be unblocked or reponsive, Ideal until urgernt pattern
+
+        ~Optimising Event Listeners: use debouncing and throttling, use Passive event Listners(like scroll), remove unwanted
+        event listners, delegate event handling
+
+        ~use web workers: to execute heavy js or computation task in background or in seperate thread without blocking the
+        main thread.
+
+    -Mitigating Cumulative Layout Shift (CLS)
+        Cumulative Layout Shift (CLS) is a metric that measures the visual stability of a webpage by quantifying how often 
+        users experience unexpected layout shifts. Reducing CLS is crucial for ensuring a smooth, visually stable user 
+        experience. Below are strategies to mitigate CLS effectively.
+
+        ~Define size for all media - <img scr='' height='240px' width='240px'/>
+        ~Ensure font load properly - use font-family:swap;
+        ~Manage dynamic content - provide placeholder for that type of content or allocate space for them in advance
+        ~Avoid annimation and transactions that triggers layout shift.
+
+
+9 - Static Import:
+
+10 - Dynamic Import:
+
+11 - Optimising Loading Sequence:
+
+12 - Import On Visibility:
+
+13 - Import on Interaction:
+
+14 - Preload and Prefetch: 
+    PreLoad->  is a resource loading strategy that explicitly tells the browser to fetch and prioritize critical resources
+         needed for immediate rendering and interactivity. It helps improve the current page's load performance.
+         eg. <link rel='preload' href='' as='styles'/>
+         It has highest priority.
+         Here as attribute is mandatory
+
+    Prefetch->  is a loading strategy aimed at fetching resources that are likely to be needed in future navigations
+         or user interactions. It's done quietly in the background and does not affect the current page load.
+         eg. <link rel='prefetch' href='' as='styles'/>
+         It has lower priority then preload and fetch resource when browser is ideal.
+         Here as attribute is optional but good to provide.
+
+15 - Third Party Libraries Optimisation:
+
+16 - Compression for better performance:
+
+17 - Efficient Loading of Media: use WebP or AVIF for images and WebM or AV1 for video, and avoid Gifs as much use 
+        WebP or APng instead or may use normal css and js and lottie annimation
+
+18 - Perioically sync data in background: either using pooling or web sockets

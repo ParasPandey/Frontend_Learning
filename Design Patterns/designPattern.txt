@@ -1,0 +1,194 @@
+Structural patterns are about "how things are put together.": They focus on the structure and composition of objects.
+Behavioral patterns are about "how things work together.": They focus on the communication and interaction between objects. 
+
+common design patterns which can be used in broader way(generic)
+1 - Singular
+2 - Factory
+3 - Strategy
+4 - Observer
+5 - Comamnd
+6 - Decorator
+7 - Adapter
+8 - Facade
+
+
+problem specific design patterns which can be used for specific problems
+1 - Composite -> tree like structure eg. File system
+2 - Template -> need to follow a fix template -> make maggi, write email, steps for order submit/payment
+3 - proxy -> when we need to add a validation layer between a object or feature or lazyload a class
+
+
+For React frontend system design interviews, focus on these 12 must-know patterns first:
+1. Singleton - done
+2. Observer - done
+3. Factory - done
+4. Strategy - done
+5. Adapter - done
+6. Decorator - done
+7. Template Method - done
+8. Command - done
+9. Composite - done
+10. Proxy - done
+11. Facade - done
+
+
+Good to know
+* Chain of Responsibility
+* Memento
+* Iterator
+* Mediator
+* State
+
+Rarely Asked in Frontend
+* Flyweight
+* Builder
+* Resource/Object Pool
+* Visitor
+* Circuit Breaker
+* Bridge
+* Prototype
+
+
+
+High-Priority Frontend Design Patterns
+1. Singleton
+Use-case: Shared state manager like Redux store or a custom analytics service.
+
+Interview Q: How would you ensure that only one instance of a global config or service is created in a React app?
+
+2. Observer
+Use-case: useEffect listening to state changes; event systems like DOM events or RxJS Observables.
+
+Interview Q: How does React re-render when state updates? Can you explain how observer pattern is behind this behavior?
+
+3. Factory
+Use-case: Dynamically generating components based on props (e.g., different form input types).
+
+Interview Q: How would you design a system that renders different UI widgets based on metadata from the backend?
+
+4. Strategy
+Use-case: Switching sorting, filtering, or rendering logic dynamically.
+
+Interview Q: If you had to support multiple payment providers with different fee logic, how would you structure it using the strategy pattern?
+
+5. Adapter
+Use-case: Wrapping a legacy API response to match your frontend model.
+
+Interview Q: You’re integrating an old API with a new UI—how would the Adapter pattern help here?
+
+6. Decorator
+Use-case: Enhancing components (e.g., HOCs in React like withAuth, withTheme).
+
+Interview Q: Explain how a Higher Order Component (HOC) is an example of the Decorator pattern.
+
+7. Proxy
+Use-case: Intercept API requests for caching, rate-limiting, or logging.
+
+Interview Q: How would you design a wrapper around fetch that automatically adds auth tokens and retries failed requests?
+
+8. Facade
+Use-case: Abstracting multiple useX hooks into a single useCheckout hook.
+
+Interview Q: When would you use a Facade pattern in a React component that uses multiple services or hooks?
+
+9. Template Method
+Use-case: Creating a base component with common logic but customizable child implementations (e.g., different form steps).
+
+Interview Q: How would you design a form wizard where each step shares common logic but differs in rendering?
+
+10. Command
+Use-case: Undo/Redo history stack in an editor or complex state transitions.
+
+Interview Q: Design a component that supports undo/redo of user actions. How would Command pattern help?
+
+
+
+🟡 Medium-Priority Frontend Design Patterns
+1. Chain of Responsibility
+Use-case: Multi-step validation logic (e.g., form fields or input sanitization).
+
+Interview Q: How would you design a flexible validation pipeline where new rules can be added without modifying existing logic?
+
+2. State
+Use-case: Representing UI states like idle, loading, error, success in a component or FSM (finite state machine).
+
+Interview Q: How would you model UI states in a predictable way for a multi-step form or upload flow?
+
+3. Memento
+Use-case: Implementing undo/redo (e.g., in a design tool or form with checkpoints).
+
+Interview Q: How would you implement an undo-redo feature in a drawing canvas or rich text editor?
+
+4. Composite
+Use-case: Recursive UI rendering (e.g., nested comments, file trees).
+
+Interview Q: How can you render a recursive component tree such as nested comments using a composite-like structure?
+
+5. Iterator
+Use-case: Pagination or infinite scroll — iterating over collections without exposing underlying structure.
+
+Interview Q: How would you design an API wrapper to iterate over paginated responses cleanly in the frontend?
+
+6. Mediator
+Use-case: Decoupling communication between multiple UI components (e.g., modal, toast, and main layout).
+
+Interview Q: If multiple components need to communicate without being tightly coupled, how would the Mediator pattern help?
+
+
+
+🧊 Low-Priority Frontend Design Patterns
+These are good to understand at a high level, but you don’t need to master them unless you're:
+
+Building design systems or low-level frameworks
+
+Interviewing for library authorship roles
+
+Working with WebGL, Canvas, or visual-heavy UIs
+
+1. Bridge
+Use-case: Separate abstraction (e.g., Button) from its implementation (e.g., MUI vs Bootstrap theme).
+
+Interview Q: How would you design a system where you can switch between multiple UI libraries (MUI, Chakra) while keeping component logic consistent?
+
+2. Builder
+Use-case: Fluent APIs, like a UI form builder (form.setField(...).setRules(...).submit()).
+
+Interview Q: Have you ever used or designed a fluent API for component configuration?
+
+3. Prototype
+Use-case: Cloning complex objects without knowing exact classes (less useful in modern JS).
+
+Interview Q: How does JavaScript’s prototypal inheritance relate to the Prototype design pattern?
+
+4. Flyweight
+Use-case: Memory optimization in rendering thousands of repeating UI elements (e.g., virtualized list).
+
+Interview Q: How would you optimize a UI rendering 10,000 rows with repeated components like icons or checkboxes?
+
+5. Resource / Object Pool
+Use-case: Reusing DOM nodes or canvas objects for performance (e.g., animation/game engines).
+
+Interview Q: When would it make sense to reuse component instances instead of destroying and re-creating them?
+
+6. Visitor
+Use-case: Applying operations to nodes in a structure without changing their classes — rarely used in UI.
+
+Interview Q: Can you think of a scenario where you need to traverse a complex data structure and apply different operations per node?
+
+7. Circuit Breaker
+Use-case: Avoid retrying failed APIs repeatedly (especially in SPAs with network issues).
+
+Interview Q: How would you prevent a frontend from overloading a failing API and show a fallback UI instead?
+
+
+
+
+ANTI-PATTERNS
+
+1 - Do not create God Object -> who do all the things
+2 - Spaghetti Code -> we don't know the entry and exit point because of coupling of everything. everyone is dependent on everything.
+3 - Hard coding -> avoid doing it
+4 - Gold Platting(Over Engineered) ->doing over complicate code
+5 - DRY -> No Not Repeat Code and follow DRY Pattern
+6 - Contructor Overloading
+7 - Overuse of Inheritance

@@ -1,0 +1,124 @@
+1 - How a web page is rendered in the browser:
+    5 steps:
+    - Creation of DOM -> byter to chars to tokens to nodes to DOM
+    - Creation of CSSOM
+    - Formation of rendering tree -> traverse through DOM and attach the css from CSSOM for each element
+    - Layouting -> define the dimmensions of each element, the placement of each element is decided.
+    - Paint the page on screen -> paint pixcel by pixcel in screen with 60fps.
+
+2  - Rest API vs Soap API:
+    SOAP is a protocol with strict standards and extensive features, making it suitable for complex and highly standardised 
+    environments. If your application requires features like built-in security, transaction management, and reliable messaging, 
+    SOAP may be the better choice. It uses XML.It can be statefull or stateless
+
+    REST is an architectural style that offers simplicity and flexibility. It uses standard HTTP methods and is less rigid, 
+    making it easier to implement and use, especially for less complex applications. It mainly uses JSON but can use others.
+    It is stateless and lightweighted then Soap.
+
+3 - GraphQL v/s gRPC:
+    GraphQL is an open-source data query and manipulation language for APIs, and a runtime for executing those queries by 
+    using a type system you define for your data. It was developed by Facebook in 2012 and released publicly in 2015. 
+    GraphQL provides a more efficient, powerful, and flexible alternative to REST.
+
+    key features - Single Endpoint,strongly types schemas, real-time data update capabilities(through GraphQL subscription,
+    client can received real time updates from servers),Clients specify exactly what data they need, and the server responds 
+    with only that data. This eliminates over-fetching and under-fetching of data.
+
+    gRPC, short for Google Remote Procedure Call, is a high-performance, open-source universal RPC (Remote Procedure Call) 
+    framework initially developed by Google. It uses HTTP/2 for transport, Protocol Buffers as the interface description 
+    language, and provides features such as authentication, load balancing, and more.
+
+    key features - HTTP/2 based transport, Protocol Buffer which is efficient then JSON or XML like formate, cross-plateform,
+    streaming(real time update from server),built in support for authentication and load balancing.
+
+4 - WebRTC:
+    WebRTC (Web Real-Time Communication) has emerged as a transformative technology, enabling seamless and secure real-time 
+    communication across various web applications. By leveraging simple JavaScript APIs, WebRTC provides direct peer-to-peer 
+    audio, video, and data sharing between browsers, eliminating the need for plugins or third-party software. Its core 
+    components—MediaStream, RTCPeerConnection, and RTCDataChannel—work in unison to manage media capture, connection 
+    establishment, and data transfer, ensuring robust communication experiences.
+
+    Implementing WebRTC involves understanding its underlying mechanisms, such as the signalling process, NAT traversal 
+    using STUN/TURN servers, and the ICE framework. Setting up a basic WebRTC connection requires careful configuration 
+    of these elements to ensure reliable communication. Advanced features like handling multiple streams, custom signalling,
+     and data transfer further extend WebRTC's capabilities, making it a versatile tool for developers.
+
+5 - PWA(Progressive Web App):
+    Progressive Web Apps (PWAs) represent the future of web development, combining the best of web and mobile app experiences. 
+    They are designed to be fast, reliable, and engaging, offering features such as offline functionality, push notifications, 
+    and seamless updates. By leveraging modern web capabilities and adhering to best practices, PWAs provide a superior user 
+    experience that can rival native applications.
+    We are create PWA's using service workers
+
+    features->
+    work on every browser,responsive,they can work offline or on low network,they feel like an app,
+    always up-to date(background sync),safe,puch notifications,can we shared using url,can be download from browser.
+
+6 - CDN(Content Delivery Network):
+    A Content Delivery Network (CDN) is a globally distributed network of servers designed to deliver content to users 
+    with high availability and high performance. CDNs achieve this by caching content such as web pages, images, videos, 
+    and other static files on servers that are geographically closer to the end-users. When a user requests content, 
+    the CDN redirects the request to the nearest server in its network, ensuring faster delivery of the requested content.
+    The primary components of a CDN include:
+    Edge Servers: These are strategically located servers around the world that cache content closer to the end-users.
+    Original Servers: The original source of the content, typically the web server where the website or application is hosted.
+    POPs(Point Of Presense): These are data centres located in various locations, housing multiple edge servers.
+
+
+7 - Different ways for real-time data exchange:
+    - Web Sockets -> WebSockets is a protocol that provides full-duplex communication channels over a single, long-lived 
+        connection. Unlike traditional HTTP communication, where a client requests data and a server responds, WebSockets allow 
+        for continuous two-way interaction. This makes WebSockets particularly well-suited for applications that require 
+        real-time data exchange, such as live chat, online gaming, and collaborative tools.
+
+    - Server-Sent Events(SSE) -> Server-Sent Events (SSE) is a technology used to send automatic updates from a server to a 
+        client over a single, long-lived HTTP connection. SSE is a unidirectional communication protocol where updates flow 
+        from the server to the client. It is part of the HTML5 specification and is supported by most modern browsers, making 
+        it a reliable option for applications requiring real-time updates without the complexity of WebSockets.
+        SSE is particularly well-suited for applications where the server needs to push continuous data updates to the client,
+        such as live news feeds, stock price updates, or social media notifications. Unlike WebSockets, which provide 
+        full-duplex communication, SSE is simpler to implement but limited to server-to-client messaging.
+
+    - Long Polling -> Long Polling is a web communication technique that emulates real-time data transfer over HTTP by 
+        maintaining a persistent connection between the client and server. Unlike traditional polling, where the client 
+        periodically sends requests to the server at regular intervals, long polling keeps the connection open until the 
+        server has new information to send. Once the server responds with data, the client immediately re-establishes 
+        the connection, ensuring a continuous flow of updates.
+        Long polling is particularly useful in scenarios where WebSockets or Server-Sent Events (SSE) are not available 
+        or supported, providing a way to achieve near real-time updates with minimal latency. This technique is compatible 
+        with most browsers and does not require special protocols, making it a versatile option for various applications.
+
+    - HTTP/2 and HTTP/3 -> HTTP/2 and HTTP/3 are advanced versions of the HTTP protocol designed to improve performance, 
+        security, and reliability of web communications. HTTP/2, standardised in 2015, introduced significant enhancements 
+        over HTTP/1.1, including multiplexing, header compression, server push and binary framing. HTTP/3, built on the 
+        QUIC transport protocol,further improves upon HTTP/2 by offering faster connection establishment and more 
+        efficient data transfer.It imporves multiplexing and connection migration.
+
+    - GraphQL Subscription using web sockets -> GraphQL Subscriptions are a way to enable real-time updates in a 
+        GraphQL-based application. While standard GraphQL queries and mutations provide a request-response pattern, 
+        subscriptions allow the server to push updates to the client when specific events occur. This is particularly 
+        useful for applications that require real-time data, such as live chats, notifications, and dashboards.
+        Subscriptions are defined in the GraphQL schema just like queries and mutations, and they use WebSockets to 
+        maintain a persistent connection between the client and server. When an event that matches a subscription occurs, 
+        the server sends the updated data to the client over this connection.
+
+    - Backend Services -> Services like Firebase Realtime Database, AWS AppSync, Pusher, and PubNub offer comprehensive 
+        solutions for real-time communication, abstracting much of the complexity involved in managing real-time data. 
+        These services enable rapid development and scalable implementations, making them suitable for a wide range of 
+        applications.
+
+
+8 - Web Caching: 
+    Web caching is the process of storing copies of web resources, such as HTML pages, images, scripts, and stylesheets, 
+    closer to the end-user. This storage can occur in various places, including the user's browser, intermediary proxy servers,
+    or on the server itself. The primary purpose of web caching is to reduce the latency and load time of web pages by serving 
+    cached content instead of fetching it from the original server each time it is requested. This not only enhances the user 
+    experience by providing faster access to web resources but also reduces the load on the server and saves bandwidth.
+
+    By leveraging different types of caching, such as browser, proxy, and server-side caching, developers 
+    can reduce latency, decrease bandwidth usage, and provide faster access to web resources. Key concepts like Cache-Control, 
+    ETag, and Last-Modified headers help in managing cache effectively.
+    
+    Choosing the right caching strategy—whether it's cache-first, network-first, stale-while-revalidate, or cache falling 
+    back to network—is crucial for optimising performance. Implementing web caching involves setting up caching in browsers, 
+    configuring server-side caching, using service workers for advanced caching, and leveraging CDNs.

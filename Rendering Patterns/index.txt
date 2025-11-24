@@ -1,0 +1,155 @@
+ - Pure functions -> funtions whose return value will not change for same props, like Math.max(2,3) - this always give 3.
+ - Impure function -> functions whose returns value may be change for same props may be due to some external factors.
+    like Date.now(),math.random() etc
+
+Types of Rendering Patterns in React
+
+1 - Container/Presentational Pattern:
+It divides our code in 2 parts, Container and Presentational.
+In Container Part, we only write the code to fetch data from the API.
+In Presentational Part, we only write the logic to get the data as a prop and render the view, hence they are pure component.
+    They do not mutate the input data.
+Its purpose is to seperate/isolate the application logic with presentational logic.
+This pattern is alternative of Higher Order Component Pattern
+
+eg. we need to render a list of users, so we create 2 components
+- User.jsx: Container component while will make api calls to get the data and passes to the Presentational contonent.
+- UserList.jsx: Presentational component who takes the data and render the view accordingly.
+
+
+Note: We generally user this rendering dattern for class components
+
+
+2 - Hook/View Pattern: 
+This is same as Container/Presentational Pattern, just instread of Container component to calls the api and get data,
+    we use custom hooks. As we use hooks here, so this is suitable for functinal components.
+
+
+3 - Higher Order Component Pattern
+A Higher-Order Component (HOC) in React is an advanced technique for reusing component logic.
+    It is a function that takes a component as an argument and returns a new component with enhanced functionality or behavior.
+    A higher-order component (HOC) is a pattern that emerges in React given its compositional nature,
+    where we can pass one component to another component as an argument, and this parent component (Higher-order)
+    will have certain logic that it will pass down to this received component as props.
+
+Advantages: Reusability, Uniformality, Abstraction
+Disadvantages: To much nesting, Performance issue(because of props drilling, make components may re-render)
+
+4 - Provider data passing Pattern:
+simply means use useContext()/context API to provide data to childrens and avoid prop drilling as much as possible.
+Provider pattern is very powerful but it should be used wisely as if the data changes,
+    all the component that is accessing the context will re-render.
+
+
+5 - Client Side Rendering vs Server Side Rendering:
+The term Server Side Rendering/Multi-page rendering refers that every time you navigate on the web application,
+    a new HTML page is generated on the server and is returned to the browser, where the browser parses the HTML
+    and displays the content.
+When a request to the server is made, the server generates the HTML page with all the content pre-filled and it returns
+    it to the browser, where the browser applies all the styles or CSS, loads the assets, and shows the page.
+
+Advantages: better SEO, more secure, scalable, fast initial load
+Disadvantages: meanwhile slow, as we always need to make server call on navigation, tightly couple btw frontend and BE code.
+
+Client Side Rendering/Single Page Rendering as the term suggests, is composed of a single HTML file that is loaded only
+    once along with all the static files such as CSS, JavaScript, and media assets and renders the application on the 
+    client side after loading the assets in the browser.
+
+Advantages: Blazing Fast as static files are loaded only at initial load, Decoupled, Extendable as same code can be used 
+    for mobile and web applications with minimal changes.
+Disadvantages: Poor SEO, Security, slow initial load.
+
+
+6 - Static Site Generation(SSG) vs Incremental Site Re-Generation(ISR):
+In the SSR, every time a request is made, the server generates a new HTML page, which is time and 
+    resource-consuming as re-computation would take place. What if we could generate all the HTML pages beforehand and then
+    just serve them on request?
+This would remove the need for re-computation thus we can remove the dependency of the server itself and also
+    be faster as we are just returning pre-generated things.
+
+Static Site Generation(SSG) does exactly the same and the modern JavaScript frameworks like Next.js provide this under the hood. 
+    All the HTML pages will be generated at the build time and then they can be served promptly.
+
+Best suited for applications that have static content but use SEO like Blogs.
+
+Advantages: 
+- Blazing Speed: As the HTML pages are pre-generated they can be served through CDN, Because of caching,
+                we will have faster response and that will result in better user experience.
+- Server Load Reduction
+
+Disadvantages: 
+- Not ideal for large Applications as there will be a lot pages to be generated before hand.
+
+While SSG, boots the performance, it is not suitable for all the scenarios, especially when we want to have
+    the partial dynamic content in the pages at the runtime.
+    
+For this, we can make use of the Incremental Site Regeneration that makes use of both SSG and SSR. As the name suggests, 
+    it allows to update the pre-generated static HTML pages incrementally.
+Rather than complete generation, we will do a partial update of the already generated page. This provides the speed 
+    of the static site generation with the capabilities of the server-side rendered.
+Incremental Static Regeneration is provided by the Next.js framework.
+
+Best suited for applications that have to rely on minor dynamic updates of the contents. like food ordering site, 
+    where the page structure remains universal, but the menu or restaurant data keep changing on the location served.
+
+Advantages: 
+- Blazing Speed with dynamic content: :- Once the page is generated on the initial request, it can be cached and served
+    through CDN, while on the subsequent request, the content can be gradually updated.
+- No Load Time: :- Because the page is already generated, the user is served with the new page instantly, 
+    while the dynamic contents can be lazy loaded.
+
+Disadvantages: 
+- Slower Initial Load: Not ideal for large Applications as there will be a lot pages to be generated before hand.
+- Not Ideal for Real Time Application where data changes rapidely.
+
+
+7 - Selective Hydration vs Progressive Hydration
+- Hydration - Hydration in web development refers to the process where a client-side JavaScript framework takes over 
+    static HTML content that was rendered on the server. This process involves converting the static HTML into a 
+    fully interactive web application by attaching event listeners, re-rendering dynamic content, and initialising components.
+    Hydration is a crucial concept in the world of Single Page Applications (SPAs) and server-side rendering (SSR). 
+    It ensures that the content served to the user is both immediately viewable and interactive. 
+    When a user first loads a web page, they receive HTML content, which is then "hydrated" by JavaScript to make it interactive.
+
+Importance: Improved Performance, Better SEO, Enhanced User Experience, Scalability
+
+Progressive Hydration is a technique used in web development to enhance the performance and interactivity of web applications. 
+    Unlike traditional hydration, which activates the entire page at once, progressive hydration incrementally hydrates sections 
+    of the page as needed. This approach ensures that critical parts of the web application become interactive first, 
+    improving the perceived performance and user experience.
+The concept of progressive hydration revolves around prioritising the hydration of different parts of the page based on 
+    their importance and visibility. By doing so, it aims to deliver a more responsive and efficient user experience, 
+    especially on complex and large-scale web applications.
+
+Selective Hydration is a technique in web development where only specific parts of a web page are hydrated based on certain 
+    criteria, such as user interaction or visibility. Unlike progressive hydration, which incrementally hydrates the 
+    entire page, selective hydration focuses on activating only the most necessary parts of the page to improve performance 
+    and user experience.
+The concept of selective hydration revolves around the idea of minimising unnecessary hydration tasks by prioritising 
+    critical components and deferring or skipping the hydration of non-essential parts. This targeted approach ensures 
+    that the web application remains responsive and efficient, even with complex and dynamic content.
+
+
+8 - Compound Pattern:
+The compound pattern in React is a design pattern that allows multiple components to work together to achieve a specific task. It involves creating a parent component that manages the state and logic, 
+    and child components that handle rendering and interaction. The child components are designed to be flexible and reusable, 
+    and they derive their behaviour from the parent component's context or props.
+In essence, the compound pattern is about creating a relationship between components where the parent component controls 
+    the state and passes down necessary data and functions to the child components. This relationship allows for a clean 
+    separation of concerns, with the parent component handling the state management and the child components focusing 
+    on the presentation and interaction.
+
+Benifits: Encapsulation, Flexibility, Reusability, Ease of state management, Better Abstraction, Improved Dev Experience
+
+Common Pitfalls and Best Practices
+1 - Avoid OverEngineering:
+   - Keep it simple
+   - YAGNI -> You Aren't Gona Need It, don't add feature if you don't need it.
+   - Avoid premature Optimisation -> don't optimised until it demands
+   - Modularise -> break your component in small chunks
+
+2 - Ensure Component Reusability;
+   - Component Isolataion -> single component for single responsibility
+   - Parameterization -> use props to pass data
+   - Avoid Hardcoding
+   - Document your component

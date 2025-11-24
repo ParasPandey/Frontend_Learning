@@ -1,0 +1,56 @@
+1 - Cookies: Cookies are small pieces of data stored on the user's computer by their web browser while they are browsing a 
+    website. They are designed to hold a modest amount of data specific to a particular client and website and can be 
+    accessed either by the web server or the client computer. The primary purpose of cookies is to remember stateful 
+    information or record the user's browsing activity.
+    storage space - 4kb per cookie
+    Accessibility - both client and server-side(view HTTP headers)
+
+    Types - Session Cookie, Persistent Cookie, Secure Cookie, Httponly Cookie
+
+    common usecase - login status(session IDs), user preferences, shopping carts, user statics and behaviour, taget ads
+
+2 - Sessions: A session is a way to store information (in variables) to be used across multiple pages or visits in a web 
+    application. Unlike cookies, which are stored on the client-side, session data is stored on the server-side, making 
+    it more secure. Sessions are typically used to track users' activity and state on a web application, such as login 
+    status, shopping cart contents, and user preferences.
+
+    Security Considirations: HTTPS, Httponly Cookies, Secure Cookies, Regenerate Session IDs, Limit Session Lifetime
+
+    common usecase - Authentication, user preferences, shopping carts
+
+3 - Local Storage: Local Storage is a web storage mechanism that allows web applications to store data locally within the 
+    user's browser. Unlike cookies, which are included with every HTTP request, local storage data is stored purely on the 
+    client side and is not automatically sent to the server. This storage persists even when the browser is closed and 
+    reopened, making it useful for storing information that needs to be retained across sessions. Local storage is ideal 
+    for saving user preferences, theme setting, user settings, offline access or other data that enhances the user experience 
+    without requiring server interaction.
+
+    Local Storage is scoped to the domain, allowing data to be shared across different tabs or windows that are accessing 
+    the same domain.
+
+    storage space - 5mb to 10mb per domain
+    Note - storing in local storage is synchronous process
+
+4 - Session Storage: Session Storage is a web storage mechanism that allows you to store data on the client side for the 
+    duration of a single session. The data is accessible only within the same session (i.e., as long as the browser tab 
+    is open) and is cleared once the tab or window is closed. This makes Session Storage an ideal choice for storing 
+    temporary data that doesn't need to persist across sessions.
+
+    Session Storage is specific to the window or tab, so data stored in one tab cannot be accessed by another tab.
+
+    storage space - 5mb to 10mb per domain
+
+    common usecase - form data, temporary UI state, ecommerse cart
+
+5 - IndexedDB: IndexedDB is a low-level API for client-side storage of significant amounts of structured data, including 
+    files and blobs. It allows developers to store, search, and retrieve data using a key-value pair system, making it a 
+    powerful tool for web applications that need to work offline or handle large amounts of data efficiently.
+    IndexedDB provides a significantly larger storage capacity compared to cookies (typically 4KB) and local storage 
+    (usually 5-10MB). It can store gigabytes of data, depending on the browser and user permissions.
+    IndexedDB operations are asynchronous, which means they do not block the main thread. This is crucial for maintaining a 
+    responsive user interface in web applications.
+
+    data format - structured objects(objects, arrays, binary data)
+    Persistent - until explicitly deleted
+
+    common usecase - offline applications, complex data storage, large data set, caching application data
